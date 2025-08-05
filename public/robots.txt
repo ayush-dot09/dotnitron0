@@ -1,0 +1,10 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://www.dotnitron.com
+
+# Sitemaps
+Sitemap: https://www.dotnitron.com/sitemap.xml
+Sitemap: https://www.dotnitron.com/sitemap-2.xml

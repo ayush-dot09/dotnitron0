@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+}
+
+@keyframes gradientPulse {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --border: #e5e7eb;
+  --primary: #FF6A00;
+  --primary-from: #D420FF;
+  --primary-to: #FF6A00;
+  --primary-light: rgba(255, 106, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --border: #374151;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  @apply antialiased;
+}
+
+/* Gradient Text */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#D420FF] to-[#FF6A00];
+}
+
+/* Primary Button */
+.btn-primary {
+  @apply bg-gradient-to-r from-[#D420FF] to-[#FF6A00] text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-orange-500/20 hover:scale-105 focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 focus:outline-none;
+}
+
+/* Secondary Button */
+.btn-secondary {
+  @apply border-2 border-[#FF6A00] text-[#FF6A00] font-bold py-3 px-6 rounded-full transition-all duration-300 hover:bg-[#FF6A00] hover:text-white hover:shadow-lg hover:shadow-orange-500/20 focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 focus:outline-none;
+}
+
+/* Link Styles */
+.link-primary {
+  @apply text-[#FF6A00] hover:text-[#D420FF] transition-colors duration-200 font-medium;
+}
+
+/* Form Inputs */
+.input-primary {
+  @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6A00] focus:border-transparent transition-all duration-200 outline-none;
+}
+
+/* Checkbox and Radio */
+.input-checkbox:checked {
+  @apply bg-[#FF6A00] border-[#FF6A00];
+}
+
+/* Section Dividers */
+.section-divider {
+  @apply h-1 w-24 bg-gradient-to-r from-[#D420FF] to-[#FF6A00] rounded-full my-8;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-float {
+    animation: float 15s ease-in-out infinite;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+  
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+  
+  .gradient-bg {
+    @apply bg-gradient-to-r from-[#D420FF] to-[#FF6A00];
+    background-size: 200% 200%;
+    animation: gradientPulse 8s ease infinite;
+  }
+  
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#D420FF] to-[#FF6A00];
+    background-size: 200% 200%;
+    animation: gradientPulse 8s ease infinite;
+  }
+}
